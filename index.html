@@ -270,6 +270,51 @@
                 text-align: center;
                 font-family: 'Title';
             }
+            .gate { text-align: center; padding: 20px; }
+            .box {
+                border: 2px solid #666;
+                border-radius: 8px;
+                padding: 12px 24px;
+                margin: 10px 0;
+                display: inline-block;
+                min-width: 220px;
+            }
+            .box p { margin: 0; font-size: 16px; }
+            input {
+                display: block;
+                margin: 10px auto;
+                padding: 8px 12px;
+                width: 220px;
+                background: #111;
+                border: 1px solid #666;
+                border-radius: 4px;
+                color: #fff;
+                text-align: center;
+                font-size: 16px;
+            }
+            input:focus { outline: none; border-color: #FFCC66; }
+            button {
+                padding: 8px 20px;
+                background: #FFCC66;
+                border: none;
+                border-radius: 4px;
+                color: #A36D00;
+                font-size: 16px;
+                cursor: pointer;
+            }
+            button:hover { background: #FFAA66; }
+            #links { margin-top: 12px; }
+            #links a {
+                display: inline-block;
+                margin: 4px 0;
+                padding: 8px 16px;
+                background: #FFCC66;
+                color: #A36D00;
+                text-decoration: none;
+                border-radius: 4px;
+                font-size: 15px;
+            }
+            #links a:hover { background: #FFAA66; }
         </style>
     </head>
     <body>
@@ -462,6 +507,41 @@
                 overlay.classList.remove('open');
             });
         </script>
+
+        <section>
+            <div class="gate">
+                <img src="img/eye.png" alt="👁️" style="width: 250px; margin-bottom: -2.3cm; margin-right: 0.5cm; pointer-events: none;">
+                <input id="pw" type="text" placeholder="输入密码" autocomplete="off">
+                <button id="confirm" type="button">確認</button>
+                <p id="err" style="color: red; display: none; margin: 8px 0 0;">提示：你有认真考学前测吗？</p>
+                <div id="links"></div>
+
+            </div>
+
+            <script>
+                var LINKS = {
+                    'wohuiyizhikanzhenimen':{ text: '第一篇', href: 'game1.html' },
+                };
+
+                var input = document.getElementById('pw');
+                var links = document.getElementById('links');
+
+                var err = document.getElementById('err');
+
+                function check() {
+                    var pw = input.value.trim();
+                    if (LINKS[pw]) {
+                        err.style.display = 'none';
+                        window.location.href = LINKS[pw].href;   // ← 正确就直接跳转
+                    } else {
+                        err.style.display = 'block';
+                    }
+                }
+
+                document.getElementById('confirm').addEventListener('click', check);
+            </script>
+        </section>
+
     </body>
     <footer>
         <div class="social">
